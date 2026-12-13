@@ -1,0 +1,19 @@
+{
+  "name": "codex-limit-continuer",
+  "version": "0.1.0",
+  "description": "Codex plugin that automatically continues interrupted chats and /goal runs after usage limits reset.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kevinnb66699/codex-limit-continuer.git"
+  },
+  "homepage": "https://github.com/Kevinnb66699/codex-limit-continuer",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/limit-continuer.test.mjs",
+    "status": "node plugins/limit-continuer/src/cli.mjs status"
+  }
+}

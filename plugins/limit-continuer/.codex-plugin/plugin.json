@@ -1,0 +1,8 @@
+{
+  "name": "limit-continuer",
+  "version": "0.1.0",
+  "description": "当 Codex 额度耗尽并在之后恢复时，自动继续中断的对话或 /goal 任务。",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
+}

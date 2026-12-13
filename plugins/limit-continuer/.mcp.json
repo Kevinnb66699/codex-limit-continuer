@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "limit-continuer": {
+      "command": "${PLUGIN_ROOT}/scripts/run-node.sh",
+      "args": [
+        "${PLUGIN_ROOT}/src/mcp-server.mjs"
+      ]
+    }
+  }
+}

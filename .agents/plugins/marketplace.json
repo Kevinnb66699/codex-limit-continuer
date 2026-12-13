@@ -1,0 +1,20 @@
+{
+  "name": "limit-continuer",
+  "interface": {
+    "displayName": "Codex Limit Continuer"
+  },
+  "plugins": [
+    {
+      "name": "limit-continuer",
+      "source": {
+        "source": "local",
+        "path": "./plugins/limit-continuer"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
