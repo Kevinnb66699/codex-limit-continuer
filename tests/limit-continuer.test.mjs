@@ -19,6 +19,7 @@ import {
   sortQueueEntries,
 } from "../plugins/limit-continuer/src/core.mjs";
 import { AppServerClient } from "../plugins/limit-continuer/src/app-server-client.mjs";
+import { buildOsascriptArgs } from "../plugins/limit-continuer/src/notifier.mjs";
 import { resolveCodexBin } from "../plugins/limit-continuer/src/paths.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -1133,5 +1134,28 @@ rl.on("line", (line) => {
   } finally {
     daemonProc.kill("SIGTERM");
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("notifier buildOsascriptArgs preserves UTF-8 Chinese and special characters via osascript argv", () => {
+  const title = "Codex Limit Continuer";
+  const subtitle = "已通过桌面端唤醒 /goal 任务";
+  const message = "接取任务并开始工作 \"-e\" \\test";
+  const echoScript = [
+    "on run argv",
+    "  return (item 1 of argv) & \"|\" & (item 2 of argv) & \"|\" & (item 3 of argv)",
+    "end run",
+  ].join("\n");
+
+  const args = buildOsascriptArgs({ title, subtitle, message, script: echoScript });
+  assert.deepEqual(args, ["-e", echoScript, "--", title, subtitle, message]);
+
+  if (process.platform === "darwin") {
+    const res = spawnSync("/usr/bin/osascript", args, {
+      env: {},
+      encoding: "utf8",
+    });
+    assert.equal(res.status, 0, `osascript failed: ${res.stderr}`);
+    assert.equal(res.stdout.trim(), `${title}|${subtitle}|${message}`);
   }
 });

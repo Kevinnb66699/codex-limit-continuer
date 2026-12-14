@@ -4,7 +4,7 @@ import { ensureWatcherDaemon, getDaemonStatus, wakeWatcherDaemon } from "./daemo
 
 const SERVER_INFO = {
   name: "limit-continuer",
-  version: "0.1.0",
+  version: "0.1.1",
 };
 
 const TOOLS = [

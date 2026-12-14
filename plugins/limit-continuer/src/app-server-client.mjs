@@ -38,7 +38,7 @@ export class AppServerClient extends EventEmitter {
     super();
     this.codexBin = options.codexBin || resolveCodexBin();
     this.clientName = options.clientName || "limit-continuer";
-    this.clientVersion = options.clientVersion || "0.1.0";
+    this.clientVersion = options.clientVersion || "0.1.1";
     this.logger = options.logger || (() => {});
     this.proc = null;
     this.rl = null;
